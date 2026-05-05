@@ -2,13 +2,14 @@
 
 namespace App\Entity;
 
-use App\Repository\ProductsRepository;
+use App\Repository\ProductRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 
 /**
- * @ORM\Entity(repositoryClass=ProductsRepository::class)
+ * @ORM\Entity(repositoryClass=ProductRepository::class)
  */
-class Products
+class Product
 {
     /**
      * @ORM\Id
@@ -19,63 +20,69 @@ class Products
 
     /**
      * @ORM\Column(type="string", length=128)
+     * @Groups("product:read")
      */
     private $name;
 
     /**
      * @ORM\Column(type="string", length=128)
+     * @Groups("product:read")
      */
     private $category;
 
     /**
      * @ORM\Column(type="string", length=128)
+     * @Groups("product:read")
      */
     private $brand;
 
     /**
      * @ORM\Column(type="string", length=128)
+     * @Groups("product:read")
      */
     private $model;
 
     /**
-     * @ORM\Column(type="string", length=128)
+     * @ORM\Column(type="string", length=128, nullable=true)
+     * @Groups("product:read")
      */
     private $caracteristics;
 
     /**
      * @ORM\Column(type="string", length=64)
+     * @Groups("product:read")
      */
     private $color;
 
     /**
      * @ORM\Column(type="string", length=255, nullable=true)
+     * @Groups("product:read")
      */
     private $serial;
 
     /**
      * @ORM\Column(type="string", length=64)
+     * @Groups("product:read")
      */
     private $quality;
 
     /**
-     * @ORM\Column(type="string", length=255)
+     * @ORM\Column(type="string", length=255, nullable=true)
+     * @Groups("product:read")
      */
     private $location;
 
     /**
-     * @ORM\Column(type="date")
-     */
-    private $deleted_at;
-
-    /**
-     * @ORM\Column(type="boolean", options={"default":true})
-     */
-    private $is_available = true;
-
-    /**
-     * @ORM\Column(type="integer")
+     * @ORM\Column(type="string", length=64)
+     * @Groups("product:read")
      */
     private $in_stock;
+
+    /**
+     * @ORM\Column(type="datetime", nullable=true)
+     * @Groups("product:read")
+     */
+    private $deleted_at;
 
     public function getId(): ?int
     {
@@ -190,30 +197,6 @@ class Products
         return $this;
     }
 
-    public function getDeletedAt(): ?\DateTimeInterface
-    {
-        return $this->deleted_at;
-    }
-
-    public function setDeletedAt(\DateTimeInterface $deleted_at): self
-    {
-        $this->deleted_at = $deleted_at;
-
-        return $this;
-    }
-
-    public function isIsAvailable(): ?bool
-    {
-        return $this->is_available;
-    }
-
-    public function setIsAvailable(bool $is_available): self
-    {
-        $this->is_available = $is_available;
-
-        return $this;
-    }
-
     public function getInStock(): ?int
     {
         return $this->in_stock;
@@ -222,6 +205,18 @@ class Products
     public function setInStock(int $in_stock): self
     {
         $this->in_stock = $in_stock;
+
+        return $this;
+    }
+
+    public function getDeletedAt(): ?\DateTimeInterface
+    {
+        return $this->deleted_at;
+    }
+
+    public function setDeletedAt(\DateTimeInterface $deleted_at): self
+    {
+        $this->deleted_at = $deleted_at;
 
         return $this;
     }
