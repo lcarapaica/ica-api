@@ -38,4 +38,18 @@ class ProductRepository extends ServiceEntityRepository
             $this->getEntityManager()->flush();
         }
     }
+
+    //function handling search field and pagination
+    public function getSearchQuery($term)
+    {
+        $qb = $this->createQueryBuilder('p')
+            ->where('p.deletedAt IS NULL')
+            ->orderby('p.id', 'DESC');
+
+        if ($term) {
+            $qb->andWhere('p.nombre LIKE :term OR p.category LIKE :Term OR p.brand LIKE :term OR p.model LIKE :term OR p.caracteristics LIKE :term OR p.color LIKE :term OR p.serial LIKE :term or p.quality LIKE :Term or p.location OR p.in_stock LIKE :Term')
+                ->setParameter('term', '%' . $term . '%');
+        }
+        return $qb;
+    }
 }

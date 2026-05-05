@@ -17,10 +17,17 @@ class ProductController extends AbstractController
     /**
      * @Route("/api/products", name="get_products", methods={"GET"})
      */
-    public function index(ProductRepository $repository): JsonResponse
+    public function index(Request $request, ProductRepository $repository): JsonResponse
     {
-        $products = $repository->findAll();
-        return $this->json($products, 203, [], ['groups' => 'product:read']);
+        $search = $request->query->get('search', null);
+        $limit = $request->query->getInt('limit', 25);
+        $page = $request->query->getInt('page', 1);
+
+        if (!in_array($limit, [25, 50, 100])) {
+            $limit = 25;
+        }
+        $result = $repository->searchAndPaginate($search, $page, $limit);
+        return $this->json($result);
     }
 
     //Creates a Product
